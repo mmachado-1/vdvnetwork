@@ -55,6 +55,7 @@ export default function Home() {
     setSending(true);
     const { error } = await supabase.from("profissionais").insert({
       nome: f.get("name"),
+      email: String(f.get("email")).trim().toLowerCase(),
       empresa: f.get("brand"),
       instagram: String(f.get("ig")).trim().replace(/^@/, "").toLowerCase(),
       segmento: f.get("area"),
@@ -165,6 +166,9 @@ export default function Home() {
             <h2>Seu perfil profissional</h2>
             <form onSubmit={save}>
               <label>Nome completo *<input name="name" required maxLength={100} /></label>
+              <label>E-mail * <small className="muted">(não será exibido publicamente)</small>
+                <input name="email" type="email" required maxLength={150} placeholder="seuemail@exemplo.com" autoComplete="email" />
+              </label>
               <label>Empresa ou marca<input name="brand" maxLength={100} /></label>
               <label>Instagram profissional *<input name="ig" placeholder="@seuinstagram" required pattern="@?[A-Za-z0-9._]{1,30}" /></label>
               <label>Segmento *
@@ -177,7 +181,7 @@ export default function Home() {
               <label>O que você vende?<textarea name="desc" maxLength={300} /></label>
               <label>Cidade e estado<input name="city" maxLength={100} /></label>
               <label><input name="offers" type="checkbox" /> Aceito receber propostas comerciais e ter meu Instagram incluído em listas exportadas.</label>
-              <label><input name="consent" type="checkbox" required /> Autorizo a publicação dos dados acima para qualquer pessoa com o link. Sei que o link pode circular fora do grupo e posso solicitar a remoção.</label>
+              <label><input name="consent" type="checkbox" required /> Autorizo a publicação dos dados acima (exceto o e-mail) para qualquer pessoa com o link. Sei que o link pode circular fora do grupo e posso solicitar a remoção.</label>
               <button disabled={sending}>Publicar cadastro</button>
             </form>
           </section>
