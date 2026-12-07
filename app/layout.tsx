@@ -15,6 +15,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "VDV HUB",
   description: "Conexões que geram negócios.",
+  icons: {
+    icon: [{ url: "/Logo-VDV-em-Dourado.ico", sizes: "any" }],
+  },
   openGraph: {
     title: "VDV HUB",
     description: "Conexões que geram negócios.",
